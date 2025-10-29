@@ -38,3 +38,42 @@ This project is configured for automatic deployment to GitHub Pages using GitHub
 2. Under "Source", select "GitHub Actions"
 3. The workflow will automatically deploy on pushes to the `main` branch
 4. Your site will be published at `https://<your-github-username>.github.io/<repository-name>/`
+
+# What I've Changed from the Smelly Code
+
+## Code Smells Found (From Fowler’s “Bad Smells in Code”)
+
+| Smell                    | Where It Happened                              | Why It’s Bad                                |
+| ------------------------ | ---------------------------------------------- | ------------------------------------------- |
+| Mysterious Names         | Variables like `c`, `a`, `b`                   | Confusing and unclear purpose               |
+| Duplicated Code          | Increment/decrement/reset buttons              | Harder to maintain — must update all copies |
+| Long Function            | UI creation + all event logic inside `setup()` | Too many responsibilities                   |
+| Global Data              | Counter stored in global variable `c`          | Any function could modify it — risky        |
+| Comments Explaining Code | Lots of obvious comments                       | Comments shouldn’t replace clear code       |
+
+---
+
+## Refactorings Applied
+
+(from Fowler’s Catalog, Chapter 6–8)
+
+| Refactoring Pattern              | Location                                     | How It Helped                       |
+| -------------------------------- | -------------------------------------------- | ----------------------------------- |
+| **Rename Variable** (p.137)      | `c` → `counter`                              | Communicates purpose clearly        |
+| **Extract Function** (p.106)     | `updateUI()`, `createUI()`                   | Removed duplicated DOM logic        |
+| **Split Phase** (p.154)          | `setup()` → `createUI()` & `attachEvents()`  | Separated rendering from behavior   |
+| **Encapsulate Variable** (p.132) | Counter operations only in handlers          | Reduces risk of accidental mutation |
+| **Slide Statements** (p.223)     | Moved UI update logic into a single function | Improved readability and order      |
+
+---
+
+## Results
+
+The refactored version is:
+
+✔ Easier to read\
+✔ Easier to extend (like adding a “double” button)\
+✔ Less brittle — fewer places to break things\
+✔ No unnecessary comments needed
+
+---
